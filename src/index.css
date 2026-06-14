@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme tokens */
+    --bg: 247 248 251;
+    --surface: 255 255 255;
+    --surface-2: 248 249 252;
+    --border: 226 230 237;
+    --fg: 17 20 32;
+    --muted: 100 109 130;
+  }
+
+  .dark {
+    /* Dark theme tokens — deep, premium near-black with cool tint */
+    --bg: 9 9 15;
+    --surface: 18 18 27;
+    --surface-2: 24 24 36;
+    --border: 38 38 54;
+    --fg: 237 238 245;
+    --muted: 148 153 173;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-border;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted/50;
+    background-clip: content-box;
+  }
+
+  ::selection {
+    @apply bg-brand-500/30 text-foreground;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500/60 ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  /* Glassmorphism surface used by premium cards */
+  .glass {
+    @apply border border-border/70 bg-surface/70 backdrop-blur-xl;
+  }
+
+  .glass-strong {
+    @apply border border-border/80 bg-surface/85 backdrop-blur-2xl;
+  }
+
+  .card {
+    @apply rounded-2xl border border-border bg-surface shadow-card dark:shadow-card-dark;
+  }
+
+  .text-gradient {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+
+  .input-base {
+    @apply w-full rounded-xl border border-border bg-surface-2 px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted/70 transition-all duration-200 focus:border-brand-500/60 focus:bg-surface focus:ring-4 focus:ring-brand-500/10;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .animation-delay-150 {
+    animation-delay: 150ms;
+  }
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+}
